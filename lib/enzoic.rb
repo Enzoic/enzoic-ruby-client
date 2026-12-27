@@ -59,10 +59,11 @@ module Enzoic
               if credential_hash != nil
                 credential_hashes << credential_hash
 
+                # send 10 characters, like the other client libraries: fewer match many more hashes, which makes the call slow
                 if query_string.length == 0
-                  query_string = query_string + "?partialHashes=" + CGI.escape(credential_hash[0..6])
+                  query_string = query_string + "?partialHashes=" + CGI.escape(credential_hash[0..9])
                 else
-                  query_string = query_string + "&partialHashes=" + CGI.escape(credential_hash[0..6])
+                  query_string = query_string + "&partialHashes=" + CGI.escape(credential_hash[0..9])
                 end
               end
             end
